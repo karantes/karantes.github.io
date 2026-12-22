@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de crédito de estoque da CBS 2027</title>
+<meta name="description" content="Calcule quanto do estoque de 31/12/2026 vira crédito para abater a CBS em 2027 e o valor das 12 parcelas. Grátis e sem cadastro.">
+<link rel="canonical" href="https://karantes.github.io/calculadoras/credito-estoque-cbs/">
+<meta property="og:title" content="Calculadora de crédito de estoque da CBS 2027">
+<meta property="og:description" content="Calcule quanto do estoque de 31/12/2026 vira crédito para abater a CBS em 2027 e o valor das 12 parcelas. Grátis e sem cadastro.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://karantes.github.io/calculadoras/credito-estoque-cbs/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de crédito de estoque da CBS 2027", "description": "Calcule quanto do estoque de 31/12/2026 vira crédito para abater a CBS em 2027 e o valor das 12 parcelas. Grátis e sem cadastro.", "url": "https://karantes.github.io/calculadoras/credito-estoque-cbs/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header><a href="../">Calculadoras para pequenos negócios</a></header>
+<main>
+<h1>Calculadora de crédito de estoque da CBS</h1>
+<p class="lead">O estoque de 31 de dezembro de 2026 pode virar crédito para abater a CBS. Veja uma estimativa do valor e das 12 parcelas.</p>
+<div class="painel">
+<form id="f" onsubmit="return false">
+<div><label for="regime">Regime da empresa em 2027</label><select id="regime"><option value="presumido">Lucro Presumido</option><option value="simplesFora">Simples, com CBS e IBS fora do DAS</option><option value="real">Lucro Real, tudo no não cumulativo</option><option value="realMisto">Lucro Real, com parte no cumulativo</option><option value="simplesDas">Simples, com tudo dentro do DAS</option><option value="mei">MEI</option></select></div>
+<div id="campos" style="display:grid;gap:18px">
+<div id="comum-bloco"><label for="comum">Custo dos produtos com PIS e Cofins comuns</label><span class="dica" id="comum-dica">Comprados no Brasil, de empresa, para revenda. Use o custo com frete, menos o ICMS e o IPI que você recupera.</span>
+<input id="comum" inputmode="decimal" autocomplete="off" placeholder="100.000" aria-describedby="comum-dica comum-erro">
+<p class="erro" id="comum-erro" hidden>Digite só o valor, como 100.000.</p></div>
+<div id="direto-bloco"><label for="direto">Custo dos monofásicos ou com ST comprados da fábrica ou do importador</label><span class="dica" id="direto-dica">Só remédios, perfumaria, higiene, autopeças, pneus, veículos, máquinas, motos e cigarros da lista da lei.</span>
+<input id="direto" inputmode="decimal" autocomplete="off" placeholder="20.000" aria-describedby="direto-dica direto-erro">
+<p class="erro" id="direto-erro" hidden>Digite só o valor, como 20.000.</p></div>
+<div id="distribuidor-bloco"><label for="distribuidor">Custo dos monofásicos comprados de distribuidor</label><span class="dica" id="distribuidor-dica">Os mesmos grupos. Há duas leituras da lei, então este valor aparece separado.</span>
+<input id="distribuidor" inputmode="decimal" autocomplete="off" placeholder="10.000" aria-describedby="distribuidor-dica distribuidor-erro">
+<p class="erro" id="distribuidor-erro" hidden>Digite só o valor, como 10.000.</p></div>
+<div id="importado-bloco"><label for="importado">PIS e Cofins pagos nos produtos que você importou</label><span class="dica" id="importado-dica">É o imposto pago na importação, sem o adicional da Cofins. Não é o custo dos produtos.</span>
+<input id="importado" inputmode="decimal" autocomplete="off" placeholder="1.500" aria-describedby="importado-dica importado-erro">
+<p class="erro" id="importado-erro" hidden>Digite só o valor, como 1.500.</p></div>
+<div><label for="lanca">Mês em que vai lançar o crédito</label><span class="dica">O prazo vai até 30 de junho de 2027.</span><select id="lanca"><option value="1">janeiro</option><option value="2">fevereiro</option><option value="3" selected>março</option><option value="4">abril</option><option value="5">maio</option><option value="6">junho</option></select></div>
+</div>
+</form>
+<div id="res" aria-live="polite"></div>
+</div>
+<aside class="oferta" id="oferta"><h2>Faça a conta item a item</h2><p>A empresa precisa guardar o cálculo de cada produto. A nossa planilha Crédito de Estoque CBS 2027 classifica até 2.000 itens, mostra o motivo de cada um e monta as parcelas. Custa R$ 49,90, em pagamento único.</p><a class="bt" href="https://go.hotmart.com/E109125553M?src=calccbs">Ver a planilha</a></aside>
+<h2>Como a conta é feita</h2>
+<p>Em compras feitas no Brasil, o crédito é de 9,25% do custo dos produtos com direito. Nos importados, vale o PIS e a Cofins pagos na importação. O total é dividido em 12 parcelas iguais, e a primeira fica no mês seguinte ao do lançamento.</p>
+<p>Exemplo: R$ 240.000 de estoque com direito geram R$ 22.200 de crédito, em 12 parcelas de R$ 1.850.</p>
+<h2>Quem pode usar</h2>
+<ul><li><b>Lucro Presumido:</b> sim, nas compras em que não houve crédito de PIS e Cofins.</li>
+<li><b>Simples com CBS e IBS fora do DAS:</b> sim.</li>
+<li><b>Lucro Real:</b> só o que ficou sem crédito, como os monofásicos da lista da lei.</li>
+<li><b>Simples com tudo no DAS e MEI:</b> não.</li></ul>
+<h2>O que não entra</h2>
+<p>Produtos usados, consignados, de uso próprio, imobilizado, comprados de pessoa física ou com alíquota zero, isenção ou suspensão de PIS e Cofins.</p>
+<h2>Dúvidas comuns</h2>
+<h3>O crédito vira dinheiro na conta?</h3><p>Não. Ele só abate a CBS. Não abate o IBS nem outros impostos.</p>
+<h3>O adiamento da CBS mudou a data da contagem?</h3><p>Não encontramos nova data. A decisão do STF passou o início da cobrança para 1º de março de 2027, e o Plenário ainda vai julgar. Conte o estoque em 31/12/2026 e acompanhe.</p>
+<h3>Devolvi um produto ao fornecedor. E o crédito?</h3><p>Se o produto foi contado no estoque e devolvido a partir de 1º de janeiro de 2027, o crédito dele precisa ser estornado.</p>
+<p>É MEI? Veja a <a href="../limite-mei-2027/">calculadora do limite do MEI em 2027</a>.</p>
+<h2>Fontes</h2>
+<ul><li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm">Lei Complementar 214/2025, art. 381</a></li>
+<li><a href="https://blog.econeteditora.com.br/credito-presumido-cbs-estoques-2027/">Econet</a>: cálculo, prazos e exemplo</li>
+<li><a href="https://conjur.com.br/2026-dez-01/credito-de-cbs-sobre-estoques-monofasicos-o-canal-de-compra-importa/">Conjur</a>: monofásicos comprados de distribuidor</li>
+<li><a href="https://conjur.com.br/2026-dez-22/dino-pede-destaque-e-interrompe-julgamento-sobre-adiamento-da-reforma-tributaria/">Conjur</a>: adiamento da cobrança no STF</li></ul>
+</main>
+<footer>
+<p>Estimativa para organizar suas contas. Não substitui um contador e não tem vínculo com a Receita Federal. Os valores digitados ficam só no seu navegador.</p>
+<p>Feito com ajuda de inteligência artificial. Regras conferidas em 22/12/2026.</p>
+</footer>
+<script src="../calc.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const MESES = 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' ');
+const nota = (cor, t, p) => `<div class="nota ${cor}"><strong>${t}</strong><p>${p}</p></div>`;
+// Lê um campo em reais. Vazio vira null, e texto inválido mostra o aviso.
+function ler(id) {
+  const c = $(id), v = Calc.valor(c.value), ruim = c.value.trim() !== '' && v === null;
+  c.setAttribute('aria-invalid', ruim); $(id + '-erro').hidden = !ruim;
+  return v;
+}
+function mostra() {
+  const regime = $('regime').value, usa = regime !== 'simplesDas' && regime !== 'mei';
+  $('campos').hidden = !usa; $('oferta').hidden = !usa;
+  const v = {}; ['comum', 'direto', 'distribuidor', 'importado'].forEach(k => v[k] = ler(k) || 0);
+  const r = Calc.estoque({ regime, ...v, mesLanca: +$('lanca').value });
+  if (!r.usa) {
+    $('res').innerHTML = nota('no', 'No seu regime, este crédito não é usado.', regime === 'mei' ? 'O MEI paga um valor fixo no DAS. Para você, veja a <a href="../limite-mei-2027/">calculadora do limite do MEI</a>.' : 'A CBS fica dentro do DAS.');
+    return;
+  }
+  let h = `<h2>Crédito estimado</h2><p class="valor">${brl(r.certo)}</p>`;
+  if (r.certo > 0) h += `<p>São 12 parcelas de cerca de ${brl(r.parcela)}, a partir de ${MESES[r.mesPrimeira - 1]} de 2027.</p>`;
+  else if (!r.confirmar && !r.semDireito) h += '<p>Preencha os valores do seu estoque.</p>';
+  if (r.confirmar > 0) h += nota('av', `Mais ${brl(r.confirmar)} a confirmar com o contador.`, regime === 'realMisto' && v.comum ? 'Esse é o máximo. No Lucro Real com parte no cumulativo, só entra a parte da compra que ficou sem crédito.' : 'O direito depende de como a lei é lida ou de já ter havido crédito na compra.');
+  if (r.semDireito > 0) h += nota('no', `${brl(r.semDireito)} em produtos comuns não entram.`, 'No Lucro Real não cumulativo, essa compra já gerou crédito de PIS e Cofins.');
+  if (+$('lanca').value < 3) h += nota('av', 'O mês escolhido é anterior ao início da cobrança da CBS.', 'Com a decisão atual do STF, a cobrança começa em 1º de março de 2027.');
+  $('res').innerHTML = h;
+}
+$('f').addEventListener('input', mostra); mostra();
+</script>
+</body>
+</html>
