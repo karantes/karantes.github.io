@@ -3,25 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadoras grátis para MEI e pequenos negócios</title>
-<meta name="description" content="Calculadoras grátis e sem cadastro: limite do MEI em 2027 e crédito de estoque da CBS.">
+<title>Calculadoras e planilhas para pequenos negócios</title>
+<meta name="description" content="Calculadoras grátis e planilhas prontas para 2027: limite do MEI, crédito de estoque da CBS e dados da web no Google Planilhas.">
 <link rel="canonical" href="https://karantes.github.io/calculadoras/">
-<meta property="og:title" content="Calculadoras grátis para MEI e pequenos negócios">
-<meta property="og:description" content="Calculadoras grátis e sem cadastro: limite do MEI em 2027 e crédito de estoque da CBS.">
+<meta property="og:title" content="Calculadoras e planilhas para pequenos negócios">
+<meta property="og:description" content="Calculadoras grátis e planilhas prontas para 2027: limite do MEI, crédito de estoque da CBS e dados da web no Google Planilhas.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://karantes.github.io/calculadoras/">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="/calculadoras/layout.css">
 </head>
-<body>
+<body class="mei">
+<header class="topo"><div class="w"><a class="marca" href="/calculadoras/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M7 17v-4M12 17V7M17 17v-7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Calculadoras e planilhas</a><a href="/calculadoras/limite-mei-2027/">Limite do MEI</a><a href="/calculadoras/credito-estoque-cbs/">Crédito de estoque</a><a href="/web-data-to-columns/">Google Planilhas</a></div></header>
 <main>
-<h1>Calculadoras para pequenos negócios</h1>
-<p class="lead">Grátis e sem cadastro, com as regras de 2027.</p>
-<h2><a href="limite-mei-2027/">Limite do MEI em 2027</a></h2><p>Veja se você continua MEI depois de passar dos R$ 81 mil e quanto pode faturar por mês com o novo limite.</p>
-<h2><a href="credito-estoque-cbs/">Crédito de estoque da CBS</a></h2><p>Para empresas do Lucro Presumido, do Lucro Real e do Simples com CBS fora do DAS. Estime o crédito do estoque de 31/12/2026.</p>
+<div class="hero"><div class="w duas">
+<div><h1>Calculadoras e planilhas para o seu negócio em 2027</h1><p>As regras do MEI e dos impostos mudam em janeiro. Faça a conta aqui, grátis e sem cadastro.</p></div>
+<div class="mini"><label for="media">Quanto você fatura por mês como MEI?</label><input id="media" inputmode="decimal" autocomplete="off" value="8.000" aria-describedby="media-erro"><p class="erro" id="media-erro" hidden>Digite só o valor, como 8.000.</p>
+<div id="mini" aria-live="polite"></div><a href="/calculadoras/limite-mei-2027/">Ver a conta completa</a></div>
+</div></div>
+<section><div class="w"><h2>Ferramentas</h2><div class="cartoes">
+<a class="cartao mei" href="/calculadoras/limite-mei-2027/"><h3>Limite do MEI em 2027</h3><span>Veja se você continua MEI depois de passar dos R$ 81 mil e quanto pode faturar por mês.</span><em>Calcular o limite</em></a>
+<a class="cartao cbs" href="/calculadoras/credito-estoque-cbs/"><h3>Crédito de estoque da CBS</h3><span>Para Lucro Presumido, Lucro Real e Simples com CBS fora do DAS. Estime o crédito e as 12 parcelas.</span><em>Calcular o crédito</em></a>
+<a class="cartao addon" href="/web-data-to-columns/"><h3>Web Data to Columns</h3><span>Complemento em inglês para o Google Planilhas. Lê as páginas que você lista e preenche as colunas. Ainda em aprovação no Google.</span><em>Conhecer o complemento</em></a>
+</div></div></section>
+<section><div class="w"><h2>Planilhas para Excel</h2><p>Para controlar o ano inteiro, e não só fazer uma conta. Pagamento único.</p><div class="planilhas">
+<div><div><h3>Controle MEI 2027</h3><p>Vendas, gastos, DAS e lucro, com aviso quando o ritmo leva a passar do limite.</p></div><span class="preco">R$ 19,90</span><a class="bt" href="https://go.hotmart.com/V109124175S?src=inicio">Ver a planilha</a></div>
+<div class="cbs"><div><h3>Crédito de Estoque CBS 2027</h3><p>Classifica até 2.000 produtos, mostra o motivo de cada um e monta as parcelas.</p></div><span class="preco">R$ 49,90</span><a class="bt" href="https://go.hotmart.com/E109125553M?src=inicio">Ver a planilha</a></div>
+</div></div></section>
 </main>
-<footer>
-<p>Estimativa para organizar suas contas. Não substitui um contador e não tem vínculo com a Receita Federal. Os valores digitados ficam só no seu navegador.</p>
-<p>Feito com ajuda de inteligência artificial. Regras conferidas em 22/12/2026.</p>
-</footer>
+<footer><div class="w"><nav><a href="/calculadoras/limite-mei-2027/">Limite do MEI</a><a href="/calculadoras/credito-estoque-cbs/">Crédito de estoque</a><a href="/web-data-to-columns/">Google Planilhas</a></nav><p>As calculadoras dão estimativas para organizar suas contas. Não substituem um contador e não têm vínculo com a Receita Federal. Os valores digitados ficam só no seu navegador.</p><p>Feito com ajuda de inteligência artificial. Regras conferidas em 22/12/2026.</p></div></footer>
+<script src="/calculadoras/calc.js"></script>
+<script src="/calculadoras/tela.js"></script>
+<script>
+function mostra() {
+  const media27 = ler('media'), b = Calc.mei({ abertura: 'antes', media27 }).ano27;
+  if (!b.sit) { $('mini').innerHTML = ''; return; }
+  const pct = Math.round(b.total / b.lim * 100), cor = { dentro: 'ok', ate20: 'av', acima20: 'no' }[b.sit];
+  $('mini').innerHTML = `<div class="barra ${cor}"><i style="width:${Math.min(100, pct)}%"></i></div><p class="valor">${pct}% do limite</p><p>${b.sit === 'dentro'
+    ? `Cabe no MEI. Sobram ${brl(b.lim - b.total)} em 2027.` : `Você passaria dos R$ 110 mil em ${MESES[b.mesPassa - 1]}.`}</p>`;
+}
+$('media').addEventListener('input', mostra); mostra();
+</script>
 </body>
 </html>
