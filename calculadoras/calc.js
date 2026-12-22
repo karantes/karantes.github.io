@@ -39,6 +39,35 @@ const Calc = (() => {
     certo = r2(certo); confirmar = r2(confirmar);
     return { usa: true, certo, confirmar, semDireito, parcela: r2(certo / 12), mesPrimeira: mesLanca + 1 };
   }
-  return { valor, mei, estoque };
+  // Guia mensal do MEI em 2027. atividade: icms, iss, ambos, nenhum, e as três primeiras com 'Cam' para caminhoneiro.
+  const SAL26 = 1621, SAL27 = 1743, MES_CBS = 3; // salário de 2027 anunciado, falta o decreto; CBS e IBS a partir de março
+  const VENCE = '2027-01-20 2027-02-22 2027-03-22 2027-04-20 2027-05-20 2027-06-21 2027-07-20 2027-08-20 2027-09-20 2027-10-20 2027-11-22 2027-12-20 2028-01-20'.split(' ');
+  function das({ atividade, inicio = 1 }) {
+    const cam = atividade.endsWith('Cam'), a = atividade.replace('Cam', ''), pct = cam ? 0.12 : 0.05;
+    const fixo = (a === 'icms' || a === 'ambos' ? 1 : 0) + (a === 'iss' || a === 'ambos' ? 5 : 0);
+    const antes = r2(SAL27 * pct + fixo), depois = r2(antes + 1), guias = [];
+    if (inicio === 1) guias.push({ nome: 'dez/2026', vence: VENCE[0], valor: r2(SAL26 * pct + fixo) });
+    const NOMES = 'jan fev mar abr mai jun jul ago set out nov dez'.split(' ');
+    let total = 0;
+    for (let m = inicio; m <= 12; m++) { const v = m < MES_CBS ? antes : depois; total = r2(total + v); guias.push({ nome: NOMES[m - 1] + '/2027', vence: VENCE[m], valor: v }); }
+    return { inicio, antes, depois, total, guias };
+  }
+  // Imposto de quem passou do limite em 2026. atividade: comercio, industria, servicos, ambos ou nenhum.
+  function excesso({ abertura, mes = 1, rec, atividade }) {
+    const { lim, sit } = mei({ abertura, mes, rec26: rec }).ano26, passou = r2(Math.max(0, rec - lim)), o = { lim, sit, passou };
+    if (sit === 'automatico') {
+      // Percentuais do Manual da DASN-SIMEI, item 4.7.1
+      const T = { comercio: 0.0302, industria: 0.0302, servicos: 0.0461, nenhum: 0.0166 }, meio = r2(passou / 2);
+      o.aliq = T[atividade];
+      o.imposto = atividade === 'ambos' ? r2(r2(meio * 0.0302) + r2((passou - meio) * 0.0461)) : r2(passou * o.aliq);
+    } else if (sit !== 'dentro') {
+      // Primeira faixa do Simples, até R$ 180 mil em 12 meses. Quem abriu em 2026 usa a média do ano.
+      const ano = abertura === '2026' ? rec / (13 - mes) * 12 : rec;
+      const T = { comercio: [0.04], industria: [0.045], servicos: [0.06, 0.155], ambos: [0.04, 0.155] }[atividade];
+      if (T && ano <= 180000) { o.aliqs = T; o.min = r2(rec * T[0]); o.max = r2(rec * T[T.length - 1]); }
+    }
+    return o;
+  }
+  return { valor, mei, estoque, das, excesso };
 })();
 if (typeof module !== 'undefined') module.exports = Calc;
