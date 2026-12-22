@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Data to Columns: web page data in Google Sheets</title>
+<meta name="description" content="A Google Sheets add-on that reads the web pages you list and fills your columns with the data you ask for.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./">Web Data to Columns</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></header>
+<main>
+<h1>Turn a list of web pages into spreadsheet columns</h1>
+<p>Web Data to Columns is an add-on for Google Sheets. Paste page addresses in one column, name the data you want in the next columns, and the add-on fills in the rows.</p>
+<h2>Example</h2>
+<div class="t"><table>
+<tr><th>Page</th><th>Name</th><th>Latest version</th><th>What it does</th></tr>
+<tr><td>pypi.org/project/requests</td><td>requests</td><td>2.34.2</td><td>Requests is a simple, yet elegant, HTTP library.</td></tr>
+<tr><td>sourceforge.net/projects/sevenzip</td><td>7-Zip</td><td></td><td>A free file archiver for extremely high compression</td></tr>
+</table></div>
+<p>The second page does not state a version, so the cell stays empty.</p>
+<h2>How to use it</h2>
+<ol>
+<li>Put the page addresses in one column, starting in row 2.</li>
+<li>In row 1, to the right, type what you want from each page, such as Price or Author.</li>
+<li>Select the addresses and open the add-on from the Extensions menu.</li>
+<li>Click <b>Fill columns</b>.</li>
+</ol>
+<h2>What to expect</h2>
+<ul>
+<li>It is free for up to 25 pages per month per person. A daily limit is shared by all users.</li>
+<li>Rows that already have data are skipped.</li>
+<li>It reads public pages only. Pages behind a login, pages that load their content with JavaScript, and sites that disallow automated access are not read.</li>
+<li>An AI model finds the values, and it can make mistakes. Check important data.</li>
+</ul>
+<h2>Permissions it asks for</h2>
+<ul>
+<li><b>The current spreadsheet</b>, to read the addresses and column names and write the results. It cannot open your other files.</li>
+<li><b>Show a sidebar</b>, for the button and progress.</li>
+<li><b>Connect to an external service</b>, to open the pages you list and send their text to the AI service.</li>
+</ul>
+<p>Read the <a href="privacy.html">privacy policy</a> for details.</p>
+</main>
+<footer>Google Sheets is a trademark of Google LLC. Web Data to Columns is not affiliated with or endorsed by Google.</footer>
+</body>
+</html>
