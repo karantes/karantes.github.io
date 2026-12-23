@@ -16,7 +16,9 @@ const Calc = (() => {
     const meses = 13 - mes, o = {};
     if (abertura !== '2027' && rec26 !== null) {
       const lim = abertura === '2026' ? M26 * meses : L26, tol = r2(lim * 1.2);
-      o.ano26 = { lim, tol, sit: rec26 <= lim ? 'dentro' : rec26 <= tol ? 'automatico' : rec26 <= L27 ? 'pedir' : 'fora' };
+      // Res. CGSN 140/2018, art. 144-G, II e III: o teto para pedir a volta também é proporcional para quem abriu em 2026
+      const teto = abertura === '2026' ? Math.min(L27, r2(M27 * meses)) : L27;
+      o.ano26 = { lim, tol, teto, sit: rec26 <= lim ? 'dentro' : rec26 <= tol ? 'automatico' : rec26 <= teto ? 'pedir' : 'fora' };
     }
     if (o.ano26 && o.ano26.sit === 'fora') return o;
     const m = abertura === '2027' ? meses : 12, ini = 13 - m;
@@ -55,7 +57,7 @@ const Calc = (() => {
   }
   // Imposto de quem passou do limite em 2026. atividade: comercio, industria, servicos, ambos ou nenhum.
   function excesso({ abertura, mes = 1, rec, atividade }) {
-    const { lim, sit } = mei({ abertura, mes, rec26: rec }).ano26, passou = r2(Math.max(0, rec - lim)), o = { lim, sit, passou };
+    const { lim, teto, sit } = mei({ abertura, mes, rec26: rec }).ano26, passou = r2(Math.max(0, rec - lim)), o = { lim, teto, sit, passou };
     if (sit === 'automatico') {
       // Percentuais do Manual da DASN-SIMEI, item 4.7.1
       const T = { comercio: 0.0302, industria: 0.0302, servicos: 0.0461, nenhum: 0.0166 }, meio = r2(passou / 2);
