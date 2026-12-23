@@ -29,13 +29,14 @@ const Calc = (() => {
     }
     return o;
   }
-  // regime: presumido, simplesFora, real, realMisto, simplesDas ou mei.
-  function estoque({ regime, comum = 0, direto = 0, distribuidor = 0, importado = 0, mesLanca = 3 }) {
-    if (regime === 'simplesDas' || regime === 'mei') return { usa: false };
-    const c = v => r2(v * 0.0925), cumul = regime === 'presumido' || regime === 'simplesFora';
+  // Dec. 12.955/2026, art. 605: o regime de 31/12/2026 define o direito; o de 2027 só diz se a CBS é paga por fora do DAS.
+  // regime26: cumulativo, real, realMisto ou simples (inclui MEI). regime27: presumido, real, simplesFora, simplesDas ou mei.
+  function estoque({ regime26, regime27, comum = 0, direto = 0, distribuidor = 0, importado = 0, mesLanca = 3 }) {
+    if (regime27 === 'simplesDas' || regime27 === 'mei') return { usa: false };
+    const c = v => r2(v * 0.0925);
     let certo = c(direto), confirmar = c(distribuidor), semDireito = 0;
-    if (cumul) { certo += c(comum) + importado; }
-    else { confirmar += importado; if (regime === 'realMisto') confirmar += c(comum); else semDireito = comum; }
+    if (regime26 === 'cumulativo') certo += c(comum) + importado;
+    else { confirmar += importado; if (regime26 === 'real') semDireito = comum; else confirmar += c(comum); }
     certo = r2(certo); confirmar = r2(confirmar);
     return { usa: true, certo, confirmar, semDireito, parcela: r2(certo / 12), mesPrimeira: mesLanca + 1 };
   }
