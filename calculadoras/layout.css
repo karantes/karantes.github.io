@@ -83,7 +83,7 @@ footer p{max-width:78ch;margin:0 0 8px}footer nav{display:flex;flex-wrap:wrap;ga
 .grade{grid-template-columns:1fr 1fr}
 .oferta .w>div{grid-template-columns:1.2fr 1fr;padding:44px}
 .duas{grid-template-columns:1.2fr 1fr;gap:56px}
-.cartoes{grid-template-columns:repeat(6,1fr)}.cartao{grid-column:span 2}.cartao:nth-child(n+4){grid-column:span 3}
+.cartoes{grid-template-columns:repeat(3,1fr)}.cartoes.uma{grid-template-columns:1fr}.uma .cartao{min-height:0}
 .planilhas>div{grid-template-columns:1.5fr auto auto;align-items:center;gap:36px}
 }
 @media(max-width:480px){.w{padding:0 16px}.topo .marca{width:100%}form,#res{padding:22px 18px}.oferta .w>div{padding:26px 20px}section{margin-top:56px}}

@@ -1,46 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Web Data to Columns: web page data in Google Sheets</title>
-<meta name="description" content="A Google Sheets add-on that reads the web pages you list and fills your columns with the data you ask for.">
-<link rel="stylesheet" href="style.css">
+<title>Calculadoras e planilhas para pequenos negócios</title>
+<meta name="description" content="Calculadoras grátis e planilhas prontas para 2027: limite do MEI, valor do DAS e crédito de estoque da CBS.">
+<link rel="canonical" href="https://karantes.github.io/">
+<meta property="og:title" content="Calculadoras e planilhas para pequenos negócios">
+<meta property="og:description" content="Calculadoras grátis e planilhas prontas para 2027: limite do MEI, valor do DAS e crédito de estoque da CBS.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://karantes.github.io/">
+<link rel="stylesheet" href="/calculadoras/layout.css">
 </head>
-<body>
-<header><a href="./">Web Data to Columns</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></header>
+<body class="mei">
+<header class="topo"><div class="w"><a class="marca" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M7 17v-4M12 17V7M17 17v-7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Calculadoras e planilhas</a><a href="/calculadoras/limite-mei-2027/">Limite do MEI</a><a href="/calculadoras/das-mei-2027/">Valor do DAS</a><a href="/calculadoras/passei-do-limite-mei/">Passei do limite</a><a href="/calculadoras/credito-estoque-cbs/">Crédito de estoque</a></div></header>
 <main>
-<h1>Turn a list of web pages into spreadsheet columns</h1>
-<p>Web Data to Columns is an add-on for Google Sheets. Paste page addresses in one column, name the data you want in the next columns, and the add-on fills in the rows.</p>
-<h2>Example</h2>
-<div class="t"><table>
-<tr><th>Page</th><th>Name</th><th>Latest version</th><th>What it does</th></tr>
-<tr><td>pypi.org/project/requests</td><td>requests</td><td>2.34.2</td><td>Requests is a simple, yet elegant, HTTP library.</td></tr>
-<tr><td>sourceforge.net/projects/sevenzip</td><td>7-Zip</td><td></td><td>A free file archiver for extremely high compression</td></tr>
-</table></div>
-<p>The second page does not state a version, so the cell stays empty.</p>
-<h2>How to use it</h2>
-<ol>
-<li>Put the page addresses in one column, starting in row 2.</li>
-<li>In row 1, to the right, type what you want from each page, such as Price or Author.</li>
-<li>Select the addresses and open the add-on from the Extensions menu.</li>
-<li>Click <b>Fill columns</b>.</li>
-</ol>
-<h2>What to expect</h2>
-<ul>
-<li>It is free for up to 25 pages per month per person. A daily limit is shared by all users.</li>
-<li>Rows that already have data are skipped.</li>
-<li>It reads public pages only. Pages behind a login, pages that load their content with JavaScript, and sites that disallow automated access are not read.</li>
-<li>An AI model finds the values, and it can make mistakes. Check important data.</li>
-</ul>
-<h2>Permissions it asks for</h2>
-<ul>
-<li><b>The current spreadsheet</b>, to read the addresses and column names and write the results. It cannot open your other files.</li>
-<li><b>Show a sidebar</b>, for the button and progress.</li>
-<li><b>Connect to an external service</b>, to open the pages you list and send their text to the AI service.</li>
-</ul>
-<p>Read the <a href="privacy.html">privacy policy</a> for details.</p>
+<div class="hero"><div class="w duas">
+<div><h1>Calculadoras e planilhas para o seu negócio em 2027</h1><p>As regras do MEI e dos impostos mudam em janeiro. Faça a conta aqui, grátis e sem cadastro.</p></div>
+<div class="mini"><label for="media">Quanto você fatura por mês como MEI?</label><input id="media" inputmode="decimal" autocomplete="off" value="8.000" aria-describedby="media-erro"><p class="erro" id="media-erro" hidden>Digite só o valor, como 8.000.</p>
+<div id="mini" aria-live="polite"></div><a href="/calculadoras/limite-mei-2027/">Ver a conta completa</a></div>
+</div></div>
+<section><div class="w"><h2>Para quem é MEI</h2><p>O limite passa de R$ 81 mil para R$ 110 mil, e a guia mensal muda de valor.</p><div class="cartoes">
+<a class="cartao mei" href="/calculadoras/limite-mei-2027/"><h3>Limite do MEI em 2027</h3><span>Veja se você continua MEI e quanto pode faturar por mês.</span><em>Calcular o limite</em></a>
+<a class="cartao mei" href="/calculadoras/das-mei-2027/"><h3>Valor do DAS em 2027</h3><span>Veja quanto vai pagar por mês e quando vence cada guia.</span><em>Ver o valor</em></a>
+<a class="cartao mei" href="/calculadoras/passei-do-limite-mei/"><h3>Passei do limite do MEI</h3><span>Calcule o imposto sobre o que passou dos R$ 81 mil em 2026.</span><em>Calcular o imposto</em></a>
+</div><div class="planilhas">
+<div><div><h3>Planilha Controle MEI 2027</h3><p>Para o ano inteiro: vendas, gastos, DAS e lucro, com aviso quando o ritmo leva a passar do limite. Para Excel.</p></div><span class="preco">R$ 19,90</span><a class="bt" href="https://go.hotmart.com/V109124175S?src=inicio">Ver a planilha</a></div>
+</div></div></section>
+<section class="cbs"><div class="w"><h2>Para empresas com estoque</h2><p>O estoque de 31 de dezembro de 2026 pode virar crédito para abater a CBS.</p><div class="cartoes uma">
+<a class="cartao" href="/calculadoras/credito-estoque-cbs/"><h3>Crédito de estoque da CBS</h3><span>Para quem está no Lucro Presumido, no Lucro Real ou paga a CBS fora do DAS. Estime o crédito e as 12 parcelas.</span><em>Calcular o crédito</em></a>
+</div><div class="planilhas">
+<div><div><h3>Planilha Crédito de Estoque CBS 2027</h3><p>Classifica até 2.000 produtos, mostra o motivo de cada um e monta as parcelas. Para Excel.</p></div><span class="preco">R$ 49,90</span><a class="bt" href="https://go.hotmart.com/E109125553M?src=inicio">Ver a planilha</a></div>
+</div></div></section>
+<section><div class="w"><h2>Como funciona</h2><div class="grade"><div><h3>As calculadoras são grátis</h3><p>Não pedem cadastro, e os valores que você digita ficam só no seu navegador.</p></div><div><h3>As regras têm fonte</h3><p>Cada calculadora mostra as leis e os sites usados na conta e a data da última conferência.</p></div><div><h3>As planilhas são pagas uma vez</h3><p>A compra é feita na Hotmart, e o arquivo é liberado depois do pagamento.</p></div><div><h3>O contador continua importante</h3><p>Os resultados são estimativas. Confirme com um contador antes de pagar ou declarar.</p></div></div></div></section>
 </main>
-<footer>Google Sheets is a trademark of Google LLC. Web Data to Columns is not affiliated with or endorsed by Google.</footer>
+<footer><div class="w"><nav><a href="/calculadoras/limite-mei-2027/">Limite do MEI</a><a href="/calculadoras/das-mei-2027/">Valor do DAS</a><a href="/calculadoras/passei-do-limite-mei/">Passei do limite</a><a href="/calculadoras/credito-estoque-cbs/">Crédito de estoque</a></nav><p>As calculadoras dão estimativas para organizar suas contas. Não substituem um contador e não têm vínculo com a Receita Federal. Os valores digitados ficam só no seu navegador.</p><p>Feito com ajuda de inteligência artificial. Regras conferidas em 22/12/2026.</p></div></footer>
+<script src="/calculadoras/calc.js"></script>
+<script src="/calculadoras/tela.js"></script>
+<script>
+function mostra() {
+  const media27 = ler('media'), b = Calc.mei({ abertura: 'antes', media27 }).ano27;
+  if (!b.sit) { $('mini').innerHTML = ''; return; }
+  const pct = Math.round(b.total / b.lim * 100), cor = { dentro: 'ok', ate20: 'av', acima20: 'no' }[b.sit];
+  $('mini').innerHTML = `<div class="barra ${cor}"><i style="width:${Math.min(100, pct)}%"></i></div><p class="valor">${pct}% do limite</p><p>${b.sit === 'dentro'
+    ? `Cabe no MEI. Sobram ${brl(b.lim - b.total)} em 2027.` : `Você passaria dos R$ 110 mil em ${MESES[b.mesPassa - 1]}.`}</p>`;
+}
+$('media').addEventListener('input', mostra); mostra();
+</script>
 </body>
 </html>
