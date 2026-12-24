@@ -43,7 +43,7 @@ const Calc = (() => {
     return { usa: true, certo, confirmar, semDireito, parcela: r2(certo / 12), mesPrimeira: mesLanca + 1 };
   }
   // Guia mensal do MEI em 2027. atividade: icms, iss, ambos, nenhum, e as três primeiras com 'Cam' para caminhoneiro.
-  const SAL26 = 1621, SAL27 = 1743, MES_CBS = 3; // salário de 2027 anunciado, falta o decreto; CBS e IBS a partir de março
+  const SAL26 = 1621, SAL27 = 1743, MES_CBS = 3; // salário de 2027: Decreto 13.219/2026; CBS e IBS a partir de março
   const VENCE = '2027-01-20 2027-02-22 2027-03-22 2027-04-20 2027-05-20 2027-06-21 2027-07-20 2027-08-20 2027-09-20 2027-10-20 2027-11-22 2027-12-20 2028-01-20'.split(' ');
   function das({ atividade, inicio = 1 }) {
     const cam = atividade.endsWith('Cam'), a = atividade.replace('Cam', ''), pct = cam ? 0.12 : 0.05;
